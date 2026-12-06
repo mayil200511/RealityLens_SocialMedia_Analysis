@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="RealityLens helps teams understand public opinion across news and video sources.">
+	<title>RealityLens | See the bigger picture</title>
+	<link rel="stylesheet" href="styles/landing.css">
+	<script src="scripts/config.js" defer></script>
+</head>
+<body class="landing-page">
+	<div class="landing-shell">
+		<header class="site-header">
+			<a class="brand" href="#home" aria-label="RealityLens home">
+				<span class="brand-mark" aria-hidden="true">R</span>
+				<span>RealityLens</span>
+			</a>
+			<nav class="primary-nav" aria-label="Main navigation">
+				<a href="#about">About</a>
+				<a href="#sources">Sources</a>
+			</nav>
+			<div class="header-actions">
+				<a class="sign-in" href="auth.html">Sign In</a>
+			</div>
+		</header>
+
+		<main id="home">
+			<section class="hero" aria-labelledby="hero-title">
+				<div class="hero-copy">
+					<p class="eyebrow"><span class="eyebrow-dot"></span> Research-grade public conversation analysis</p>
+					<h1 id="hero-title">Turn public conversation <span>into clear evidence.</span></h1>
+					<p class="hero-description">Compare news coverage and public video discussion in one focused workspace, with source context preserved throughout.</p>
+				<div class="hero-actions">
+					<a class="button" href="dashboard.html">Open Workspace <span aria-hidden="true">↗</span></a>
+				</div>
+				<p class="hero-note">A focused workspace for thoughtful, source-aware analysis.</p>
+			</div>
+			<div class="hero-visual" aria-label="Illustration of separate news and video signals contributing to an insight">
+				<div class="visual-glow"></div>
+				<div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+				<div class="signal-card signal-news"><span class="signal-icon news-icon" aria-hidden="true">N</span><span><b>News &amp; articles</b><small>Stories and coverage</small></span><i aria-hidden="true">↗</i></div>
+				<div class="signal-card signal-video"><span class="signal-icon video-icon" aria-hidden="true">▶</span><span><b>Video conversations</b><small>Public comments</small></span><i aria-hidden="true">↗</i></div>
+				<div class="insight-card"><span class="insight-label"><span class="live-dot"></span> YOUR RESEARCH, IN FOCUS</span><div class="insight-title">Explore the conversation</div><div class="insight-rule"><i></i><i></i><i></i><i></i><i></i></div><div class="insight-foot"><span>Source-aware insights</span><span class="insight-arrow">↗</span></div></div>
+				<span class="spark spark-one" aria-hidden="true">✦</span><span class="spark spark-two" aria-hidden="true">✧</span>
+			</div>
+			<div class="hero-bottom" aria-hidden="true"><span>01</span><span class="bottom-line"></span><span>Public conversations, made clearer</span></div>
+			<a class="scroll-cue" href="#about" aria-label="Scroll to introduction">↓</a>
+			</section>
+
+			<section class="intro section" id="about" aria-labelledby="about-title">
+				<div class="section-kicker">A more considered perspective</div>
+				<div class="intro-grid"><h2 id="about-title">Find the signal<br>in the conversation.</h2><p>RealityLens is a research workspace for understanding public discussion across distinct sources. Define the subject, choose the analysis you need, and review results with their source context kept in view.</p></div>
+			</section>
+
+			<section class="capabilities section" id="sources" aria-labelledby="sources-title">
+				<div class="section-heading"><div><div class="section-kicker">Built around context</div><h2 id="sources-title">Start with the source.<br>Keep the context.</h2></div><p>Different sources represent different conversations. RealityLens presents them with care and keeps their results distinct.</p></div>
+				<div class="source-grid">
+					<article class="source-card"><div class="source-top"><span class="source-icon rss-icon" aria-hidden="true">≋</span><span class="source-index">SOURCE 01</span></div><h3>News &amp; RSS</h3><p>Explore article coverage and reporting around confirmed subjects.</p></article>
+					<article class="source-card"><div class="source-top"><span class="source-icon youtube-icon" aria-hidden="true">▶</span><span class="source-index">SOURCE 02</span></div><h3>YouTube</h3><p>Review public comment and engagement insights where collection is authorized.</p></article>
+				</div>
+			</section>
+
+		</main>
+		<footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">R</span><span>RealityLens</span></a><span>Understand public conversations with context.</span><a href="#home">Back to top ↑</a></footer>
+	</div>
+</body>
+</html>

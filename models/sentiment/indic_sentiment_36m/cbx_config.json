@@ -1,0 +1,35 @@
+{
+ "name": "cbx-indic-sentiment-classifier-36M",
+ "version": "v0.1",
+ "labels": [
+  "positive",
+  "negative",
+  "neutral"
+ ],
+ "max_len": 256,
+ "embedding_rank": null,
+ "base_model": "jhu-clsp/mmBERT-small",
+ "base_revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+ "parameters": 36456195,
+ "scores": {
+  "test_real_v2": {
+   "n": 2575,
+   "macro_f1": 0.7125
+  },
+  "test_real_llm": {
+   "n": 1252,
+   "macro_f1": 0.6497
+  },
+  "test_indicsentiment": {
+   "n": 12946,
+   "binary_acc": 0.8183,
+   "macro_f1": 0.5724
+  }
+ },
+ "cpu_latency_ms": {
+  "threads": 8,
+  "short_tokens": 17,
+  "short_ms": 6.649615505011752,
+  "long_ms": 26.845012020203285
+ }
+}

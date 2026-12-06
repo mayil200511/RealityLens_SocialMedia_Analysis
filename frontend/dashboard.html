@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>RealityLens | Workspace</title>
+	<link rel="stylesheet" href="styles/dashboard.css">
+	<link rel="stylesheet" href="styles/analysis.css">
+	<script src="scripts/config.js" defer></script>
+	<script src="scripts/auth-session.js" defer></script>
+	<script src="scripts/dashboard.js" defer></script>
+	<script src="scripts/result-summary.js" defer></script>
+		<script src="scripts/analysis-flow.js" defer></script>
+		<script src="scripts/analysis.js" defer></script>
+</head>
+<body>
+	<div class="auth-guard" id="authGuard" role="status" aria-live="polite">Checking your RealityLens session&#8230;</div>
+	<div class="layout" id="layout" hidden>
+		<aside class="sidebar" aria-label="Main navigation">
+			<div class="brand"><button class="logo" id="logoExpand" type="button" aria-label="Expand sidebar" aria-expanded="false" disabled>R</button><span class="brand-name">RealityLens</span><button class="collapse-toggle" id="toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
+			<div class="section-label">WORKSPACE</div>
+			<nav class="nav" aria-label="Workspace">
+				<a class="active" href="#home" data-view="home" aria-label="Home" aria-current="page"><span class="ico" aria-hidden="true">&#9635;</span><span>Home</span></a>
+				<a href="#new-analysis" data-view="new-analysis" aria-label="New Analysis"><span class="ico" aria-hidden="true">&#43;</span><span>New Analysis</span></a>
+				<a href="#settings" data-view="settings" aria-label="Settings"><span class="ico" aria-hidden="true">&#9881;</span><span>Settings</span></a>
+			</nav>
+			<section class="sidebar-recent" aria-label="Recent analyses">
+				<button class="recent-toggle" id="recentToggle" type="button" aria-expanded="false" aria-controls="recentPanel">
+					<span class="ico" aria-hidden="true">&#9719;</span><span>Recent Analyses</span><span class="recent-caret" aria-hidden="true">&#8963;</span>
+				</button>
+				<div class="recent-panel" id="recentPanel" hidden>
+					<label class="visually-hidden" for="recentSearch">Search loaded analyses</label>
+					<input class="recent-search" id="recentSearch" type="search" placeholder="Search analyses">
+					<div class="recent-list" id="recentList" aria-live="polite"><p class="recent-message">Expand to load saved analyses.</p></div>
+					<button class="recent-load-more" id="recentLoadMore" type="button" hidden>Load more</button>
+					<button class="recent-view-all" id="recentViewAll" type="button">View all analyses</button>
+				</div>
+			</section>
+			<div class="spacer"></div>
+			<div class="user">
+				<button class="profile-toggle" id="profileToggle" type="button" aria-label="Open profile menu" aria-haspopup="menu" aria-controls="profileMenu" aria-expanded="false">
+					<span class="avatar" id="profileAvatar">RL</span><span class="user-copy"><b data-profile-name>Loading profile&#8230;</b><small data-profile-email></small></span><span class="profile-caret" aria-hidden="true">&#8963;</span>
+				</button>
+				<div class="profile-menu" id="profileMenu" role="menu" hidden>
+					<div class="profile-menu-user"><b data-profile-name></b><small data-profile-email></small></div>
+					<button id="logoutButton" type="button" role="menuitem">Log out</button>
+					<p class="logout-error" id="logoutError" role="alert" aria-live="assertive" hidden></p>
+				</div>
+			</div>
+		</aside>
+		<main class="main">
+			<header class="topbar"><div class="top-left"><button class="mobile-menu-toggle" id="mobileToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button><div class="crumb">Workspace&nbsp; / &nbsp;<b id="viewTitle">Home</b></div></div></header>
+			<section class="content" id="home">
+				<div class="heading"><div><span class="eyebrow">RESEARCH WORKSPACE</span><h1 id="greeting">Welcome to RealityLens</h1><p class="sub">Explore public conversations and reporting with source-aware analysis.</p></div><time class="date" id="today" aria-label="Today's date"></time></div>
+				<section class="home-hero card"><div><span class="step-label">START A RESEARCH ANALYSIS</span><h2>Turn a question into structured evidence.</h2><p>Define what you want to understand, review the interpretation, and inspect results by source.</p></div><button class="workspace-button" id="homeNewAnalysis" type="button">New Analysis <span aria-hidden="true">&#8594;</span></button></section>
+				<form class="card home-question" id="homeQuestionForm"><label for="homeQuestionInput">Research question</label><div><input id="homeQuestionInput" type="text" maxlength="1000" placeholder="What would you like to understand?" required><button class="secondary-button" type="submit">Continue</button></div></form>
+				<section class="card home-recent"><div class="results-heading"><div><span class="step-label">WORKSPACE ACTIVITY</span><h2>Recent analyses</h2></div><button class="text-action" id="homeViewHistory" type="button">View history</button></div><div class="home-job-list" id="homeRecentAnalyses" aria-live="polite"><p class="empty-results">Loading recent analyses…</p></div></section>
+			</section>
+
+			<section class="content workspace-view" id="history" hidden>
+				<div class="heading"><div><span class="eyebrow">WORKSPACE ACTIVITY</span><h1>History</h1><p class="sub">Review saved analyses and open their current status or results.</p></div></div>
+				<section class="card workspace-list-panel" aria-label="Analysis history">
+					<div class="workspace-view-status" id="historyStatus" role="status" aria-live="polite"></div>
+					<div class="workspace-job-list" id="historyList"></div>
+					<button class="secondary-button" id="historyLoadMore" type="button" hidden>Load more</button>
+				</section>
+			</section>
+
+			<section class="content workspace-view" id="settings" hidden>
+				<div class="heading settings-heading"><div><span class="eyebrow">ACCOUNT PREFERENCES</span><h1>Settings</h1><p class="sub">Manage saved analysis sampling and default preferences.</p></div><button class="workspace-button" id="settingsSaveButton" type="submit" form="settingsForm" disabled>Save Changes</button></div>
+				<div class="settings-content-area" aria-label="Analysis settings">
+					<div class="workspace-view-status" id="settingsStatus" role="status" aria-live="polite">Loading saved preferences…</div>
+					<div id="settingsContent"></div>
+				</div>
+			</section>
+
+			<section class="content analysis-workspace" id="new-analysis" hidden>
+				<div class="heading"><div><h1>New Analysis</h1><p class="sub">Ask a question. Review and configure the analysis in one confirmation step.</p></div></div>
+				<form class="card query-card" id="queryForm">
+					<div class="analysis-card-heading"><div><span class="step-label">STEP 01</span><h2>What would you like to understand?</h2></div><span class="query-icon" aria-hidden="true">?</span></div>
+					<label for="queryInput">Research question</label>
+					<textarea id="queryInput" name="query" rows="3" maxlength="1000" placeholder="For example: How do people view Samsung smartphone cameras?" required></textarea>
+					<div class="query-form-footer"><span>Use a clear subject or comparison. Up to 1,000 characters.</span><button class="workspace-button" id="understandQuery" type="submit">Understand &amp; Review <span aria-hidden="true">&#8594;</span></button></div>
+				</form>
+				<div class="analysis-feedback" id="analysisFeedback" role="status" aria-live="polite" hidden></div>
+				<div class="selected-scope card" id="selectedScopeSummary"><div><span class="step-label">SELECTED SOURCES</span><p id="selectedSourcesSummary">YouTube · News RSS</p></div><div><span class="step-label">SELECTED ANALYSES</span><p id="selectedAnalysesSummary">Sentiment · Engagement</p></div></div>
+
+				<div class="interpretation-editor" id="interpretationEditor" hidden>
+					<div class="editor-heading"><div><span class="step-label">STEP 02</span><h2>Review the interpretation</h2><p>Check the detected subjects and edit any details before confirmation.</p></div><span class="version-tag" id="interpretationVersion"></span></div>
+					<section class="card editor-card">
+						<div class="editor-field"><label for="interpretationIntent">Intent</label><select id="interpretationIntent"></select></div>
+						<div class="subject-heading"><div><h3>Subjects</h3><p>Keep each confirmed subject distinct.</p></div><button class="text-action" id="addSubject" type="button">&#43; Add subject</button></div>
+						<div class="subject-list" id="subjectList"></div>
+						<div class="editor-grid">
+							<div class="editor-field"><label for="interpretationContext">Overall context</label><input id="interpretationContext" type="text" maxlength="500" placeholder="Optional context"></div>
+							<div class="editor-field"><label for="interpretationTime">Time period</label><input id="interpretationTime" type="text" maxlength="100" placeholder="For example: 2026 or last year"></div>
+							<div class="editor-field full-width"><label for="interpretationAspects">Overall aspects</label><textarea id="interpretationAspects" rows="2" maxlength="1000" placeholder="One aspect per line"></textarea><small>Enter one aspect per line.</small></div>
+						</div>
+					</section>
+
+					<div class="selection-grid">
+						<section class="card selection-card">
+							<div class="selection-heading"><span class="selection-icon" aria-hidden="true">◉</span><div><h3>Sources</h3><p>Choose sources for this comparison.</p></div></div>
+							<div class="choice-list">
+								<label class="choice-row"><input type="checkbox" name="source" value="youtube" checked><span><b>YouTube</b><small>Video metadata and public conversation; collection still requires verified approval.</small></span></label>
+								<label class="choice-row"><input type="checkbox" name="source" value="news_rss" checked><span><b>News RSS</b><small>News articles and reporting.</small></span></label>
+								<label class="choice-row"><input type="checkbox" id="wikipediaContext"><span><b>Wikipedia background context</b><small>Optional context only; never a comparison source.</small></span></label>
+							</div>
+							<p class="contract-note" id="sourceContractNote">The current comparison configuration requires both YouTube and News RSS.</p>
+						</section>
+						<section class="card selection-card">
+							<div class="selection-heading"><span class="selection-icon analysis-icon" aria-hidden="true">&#10022;</span><div><h3>Analyses</h3><p>Choose only the summaries you need.</p></div></div>
+							<div class="choice-list">
+								<label class="choice-row"><input type="checkbox" name="analysis" value="sentiment_analysis" checked><span><b>Sentiment</b><small>Summarize positive, neutral and negative tone.</small></span></label>
+								<label class="choice-row"><input type="checkbox" name="analysis" value="multilingual_sentiment_analysis"><span><b>Advanced Multilingual Sentiment Analysis (Indic 36M)</b><small>Add multilingual sentiment analysis for supported Indian-language, Romanized and code-mixed comments. Requires the Indic model on the backend.</small></span></label>
+								<label class="choice-row"><input type="checkbox" name="analysis" value="engagement_analysis" checked><span><b>Engagement</b><small>Summarize available video engagement statistics.</small></span></label>
+								<label class="choice-row"><input type="checkbox" name="analysis" value="topic_analysis"><span><b>Topic analysis</b><small>Group recurring themes where supported.</small></span></label>
+								<label class="choice-row"><input type="checkbox" name="analysis" value="aspect_based_sentiment"><span><b>Aspect-based sentiment</b><small>Review sentiment for confirmed aspects.</small></span></label>
+								<label class="choice-row"><input type="checkbox" name="analysis" value="trend_analysis"><span><b>Trend analysis</b><small>Review changes over available time buckets.</small></span></label>
+							</div>
+						</section>
+					</div>
+					<section class="card recommendations-card"><div><span class="step-label">QUERY SUGGESTIONS</span><h3>Suggested analyses</h3></div><p class="suggestion-empty" id="suggestionEmpty" hidden>No additional suggestions were returned. You can keep the default selections or choose a supported analysis above.</p><ul class="suggestion-list" id="suggestionList"></ul></section>
+					<section class="card draft-panel" id="draftPanel" aria-labelledby="draftPanelTitle" hidden>
+						<div class="draft-panel-heading"><div><span class="step-label">SAVED CONFIGURATION</span><h3 id="draftPanelTitle">Analysis draft</h3></div><span class="draft-status-tag" id="draftStatusLabel">Draft saved</span></div>
+						<p class="draft-status-message" id="draftStatusMessage"></p>
+						<div class="draft-meta"><span id="draftRevision"></span><span id="draftExpires"></span></div>
+						<div class="draft-actions"><button class="workspace-button" id="startAnalysis" type="button">Start Analysis</button></div>
+						<div class="job-status-panel" id="jobStatusPanel" hidden>
+							<div class="draft-panel-heading"><div><span class="step-label">JOB STATUS</span><h3>Analysis progress</h3></div><span class="draft-status-tag" id="jobStatusValue"></span></div>
+							<p class="draft-status-message" id="jobStatusMessage"></p>
+							<div class="draft-meta"><span id="jobAttemptCount"></span><span id="jobUpdatedAt"></span></div>
+							<button class="secondary-button" id="refreshJobStatus" type="button">Refresh status</button>
+						</div>
+					</section>
+				</div>
+				<section class="analysis-results" id="analysisResults" aria-labelledby="resultsTitle" hidden>
+					<div class="heading"><div><h1 id="resultsTitle">Analysis Results</h1><p class="sub">Results use the saved configuration and keep YouTube and News RSS populations separate.</p></div></div>
+				<section class="card results-state-card" aria-live="polite">
+					<div class="draft-panel-heading"><div><span class="step-label">JOB OUTCOME</span><h2 id="resultsStateTitle">Waiting for status</h2></div><span class="draft-status-tag" id="resultsStatusTag">Queued</span></div>
+					<p class="draft-status-message" id="resultsStateMessage">Job status will appear here.</p>
+					<div class="draft-actions"><button class="secondary-button" id="retryResults" type="button" hidden>Retry loading results</button><button class="secondary-button" id="backToAnalysis" type="button">Back to analysis</button></div>
+				</section>
+				<div class="results-dashboard-grid">
+				<div class="results-main-column">
+				<div class="results-configuration" id="resultsConfiguration" hidden></div>
+				<section class="card results-section" id="sourceCoverageSection" aria-labelledby="sourceCoverageTitle">
+					<div class="results-heading"><div><span class="step-label">COLLECTION</span><h2 id="sourceCoverageTitle">Source coverage</h2></div><span class="result-footnote">Shown separately by source</span></div>
+					<div class="source-coverage-grid" id="sourceCoverage"></div>
+				</section>
+				<section class="results-section" id="sourceResultsSection" aria-labelledby="sourceResultsTitle">
+					<div class="results-heading"><div><span class="step-label">ANALYSIS</span><h2 id="sourceResultsTitle">Source-specific results</h2></div></div>
+					<div class="source-results-grid" id="sourceResults"></div>
+				</section>
+				<p class="result-comparison-note" id="resultComparisonNote" hidden></p>
+				</div>
+				<aside class="results-summary-column" aria-label="Analysis summary">
+				<section class="card results-section summary-result-section" id="comparativeSummaryPanel" aria-labelledby="comparativeSummaryTitle" hidden>
+					<div class="results-heading"><div><span class="step-label">EXPLANATION</span><h2 id="comparativeSummaryTitle">Result summary</h2></div><span class="result-status" id="comparativeSummaryStatus">Unavailable</span></div>
+					<p class="result-summary-disclaimer">Narrative explanation only. Source-specific results and compatibility assessments above remain the evidence.</p>
+					<p class="result-summary-method" id="comparativeSummaryMethod">Generation method unavailable</p>
+					<p class="result-summary-text" id="comparativeSummaryText">No summary was returned for this result.</p>
+					<p class="result-summary-detail" id="comparativeSummaryDetail" hidden></p>
+				</section>
+				</aside>
+				</div>
+				</section>
+			</section>
+		</main>
+		<dialog class="confirmation-dialog" id="confirmationDialog" aria-labelledby="confirmationTitle">
+			<div class="dialog-heading"><div><span class="step-label" id="dialogStep">CONFIRMATION</span><h2 id="confirmationTitle">Review your choices</h2></div><button class="dialog-close" id="closeConfirmation" type="button" aria-label="Close confirmation">&#215;</button></div>
+			<div class="confirmation-body" id="confirmationBody"><p class="confirmation-question" id="confirmationQuestion"></p><div class="confirmation-limitation" id="confirmationLimitation">Wikipedia is background context only. YouTube collection remains subject to verified policy approval.</div><div class="confirmation-summary" id="confirmationSummary"></div></div>
+			<p class="dialog-status" id="confirmationStatus" role="status" aria-live="polite"></p>
+			<div class="dialog-actions"><button class="secondary-button" id="reloadDraft" type="button" hidden>Reload latest draft</button><button class="secondary-button" id="saveDraftChanges" type="button" hidden>Save draft changes</button><button class="secondary-button" id="cancelConfirmation" type="button">Cancel</button><button class="workspace-button" id="confirmInterpretation" type="button">Start Analysis</button></div>
+		</dialog>
+		<dialog class="confirmation-dialog progress-dialog" id="progressDialog" aria-labelledby="progressTitle">
+			<div class="dialog-heading"><div><span class="step-label">ANALYSIS STATUS</span><h2 id="progressTitle">Analysis in progress</h2></div><button class="dialog-close" id="closeProgress" type="button" aria-label="Minimize progress">&#8722;</button></div>
+			<div class="progress-content"><p id="progressQuestion"></p><div class="progress-track" role="progressbar" aria-label="Analysis progress" aria-valuetext="Progress is indeterminate"><span></span></div><p class="progress-status" id="progressStatus" role="status" aria-live="polite">Waiting for worker status?</p><details><summary>Job details</summary><p id="progressJobId"></p></details><div class="progress-actions"><button class="secondary-button" id="progressViewResults" type="button" hidden>View results</button><button class="secondary-button" id="progressRetry" type="button" hidden>Retry status check</button></div></div>
+		</dialog>
+	</div>
+</body>
+</html>

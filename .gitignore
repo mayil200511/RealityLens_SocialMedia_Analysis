@@ -1,0 +1,43 @@
+.env
+.env.*
+.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest-tmp/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+z.txt
+z
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Temporary files
+backend/temp/
+temp/
+*.log
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+
+# Model weights (download separately)
+models/**/*.safetensors

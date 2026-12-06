@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Sign in or create a RealityLens account.">
+	<title>Sign in | RealityLens</title>
+	<link rel="stylesheet" href="styles/auth.css">
+	<script src="scripts/config.js" defer></script>
+	<script src="scripts/auth-session.js" defer></script>
+	<script src="scripts/auth.js" defer></script>
+</head>
+<body class="auth-page">
+	<main class="auth-shell">
+		<header class="auth-header">
+			<a class="auth-brand" href="/" aria-label="RealityLens home"><span class="auth-brand-mark" aria-hidden="true">R</span><span>RealityLens</span></a>
+			<a class="back-link" href="/">Back to home <span aria-hidden="true">↗</span></a>
+		</header>
+
+		<section class="auth-layout" aria-label="Account access">
+			<div class="auth-intro">
+				<p class="eyebrow"><span class="eyebrow-dot"></span> A clearer view starts here</p>
+				<h1>Bring your questions <span>into focus.</span></h1>
+				<p>Sign in to continue your research, or create an account to start exploring public conversations with context.</p>
+				<div class="intro-note"><span class="note-mark" aria-hidden="true">✳</span><span>Thoughtful analysis.<br>Source-aware by design.</span></div>
+			</div>
+
+			<div class="auth-card">
+				<div class="auth-tabs" role="tablist" aria-label="Choose account action" id="authTabs">
+					<button class="auth-tab is-active" id="loginTab" type="button" role="tab" aria-selected="true" aria-controls="loginPanel" data-view="login">Sign In</button>
+					<button class="auth-tab" id="registerTab" type="button" role="tab" aria-selected="false" aria-controls="registerPanel" data-view="register">Create Account</button>
+				</div>
+
+				<div class="notice" id="authNotice" role="status" aria-live="polite" hidden></div>
+				<div class="form-error" id="authError" role="alert" aria-live="assertive" hidden></div>
+
+				<section class="auth-panel" id="loginPanel" role="tabpanel" aria-labelledby="loginTab" data-panel="login">
+					<div class="panel-heading"><p class="panel-kicker">WELCOME BACK</p><h2>Sign in to RealityLens</h2><p>Use the email and password linked to your account.</p></div>
+					<form id="loginForm" novalidate>
+						<label for="loginEmail">Email address</label>
+						<input id="loginEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+						<label for="loginPassword">Password</label>
+						<input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your password" required>
+						<button class="primary-button" type="submit">Sign In <span aria-hidden="true">→</span></button>
+					</form>
+					<p class="switch-hint">New to RealityLens? <button type="button" class="text-button" data-view="register">Create an account</button></p>
+				</section>
+
+				<section class="auth-panel" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" data-panel="register" hidden>
+					<div class="panel-heading"><p class="panel-kicker">GET STARTED</p><h2>Create your account</h2><p>We’ll send a verification code to your email.</p></div>
+					<form id="registerForm" novalidate>
+						<label for="registerName">Full name</label>
+						<input id="registerName" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Your name" required>
+						<label for="registerEmail">Email address</label>
+						<input id="registerEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+						<label for="registerPassword">Password</label>
+						<input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="At least 12 characters" required>
+						<p class="field-hint">Use 12–128 characters.</p>
+						<button class="primary-button" type="submit">Create Account <span aria-hidden="true">→</span></button>
+					</form>
+					<p class="switch-hint">Already have an account? <button type="button" class="text-button" data-view="login">Sign in</button></p>
+				</section>
+
+				<section class="auth-panel" id="otpPanel" role="tabpanel" aria-labelledby="otpHeading" data-panel="otp" hidden>
+					<div class="otp-symbol" aria-hidden="true">✉</div>
+					<div class="panel-heading"><p class="panel-kicker" id="otpKicker">EMAIL VERIFICATION</p><h2 id="otpHeading">Check your inbox</h2><p id="otpPrompt">Enter the six-digit code sent to <strong id="otpEmailLabel"></strong>.</p></div>
+					<form id="otpForm" novalidate>
+						<label for="otpCode">Verification code</label>
+						<input class="otp-input" id="otpCode" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="••••••" required>
+						<button class="primary-button" id="otpSubmitButton" type="submit">Verify Email <span aria-hidden="true">→</span></button>
+					</form>
+					<div class="otp-actions"><span>Didn’t receive a code?</span><button class="text-button" id="resendOtp" type="button">Resend code</button></div>
+					<button class="back-to-register" id="backToRegister" type="button">Use a different email</button>
+				</section>
+				<p class="security-note"><span aria-hidden="true">◇</span> Your account details are sent securely to RealityLens.</p>
+			</div>
+		</section>
+		<footer class="auth-footer"><span>© RealityLens</span><a href="/">Return to landing page</a></footer>
+	</main>
+</body>
+</html>

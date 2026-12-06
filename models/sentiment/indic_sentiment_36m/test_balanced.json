@@ -1,0 +1,32 @@
+[
+  {
+    "language": "Tamil",
+    "expected": "negative",
+    "text": "இந்த அரண்மனை மிகவும் மோசமாக உள்ளது."
+  },
+  {
+    "language": "Tamil",
+    "expected": "neutral",
+    "text": "அரண்மனை எங்கே உள்ளது?"
+  },
+  {
+    "language": "Kannada",
+    "expected": "negative",
+    "text": "ಈ ಅರಮನೆ ತುಂಬಾ ಕೆಟ್ಟದಾಗಿದೆ."
+  },
+  {
+    "language": "Kannada",
+    "expected": "neutral",
+    "text": "ಅರಮನೆ ಎಲ್ಲಿದೆ?"
+  },
+  {
+    "language": "Hindi",
+    "expected": "negative",
+    "text": "यह महल बहुत खराब है।"
+  },
+  {
+    "language": "Hindi",
+    "expected": "neutral",
+    "text": "यह महल कहाँ है?"
+  }
+]
