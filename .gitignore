@@ -1,43 +1,47 @@
+
+# ==========================================
+# RealityLens - Git Ignore
+# ==========================================
+
+# Environment variables and secrets
 .env
 .env.*
 .env.example
+
+# Python virtual environments
 .venv/
 venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.pytest-tmp/
-node_modules/
-.DS_Store
-Thumbs.db
-*.log
-z.txt
-z
-# Environment secrets
-.env
-.env.*
-!.env.example
+env/
 
-# Python
+# Python cache and generated files
 __pycache__/
 *.py[cod]
 *.egg-info/
-.venv/
-venv/
+.pytest_cache/
+.pytest-tmp/
 
-# Temporary files
+# Node.js dependencies
+node_modules/
+
+# Temporary files and datasets
 backend/temp/
 temp/
 *.log
+z.txt
+z
 
 # Local databases
 *.db
 *.sqlite
 *.sqlite3
 
-# IDE
+# IDE and editor settings
 .vscode/
 .idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
 
 # Model weights (download separately)
 models/**/*.safetensors
